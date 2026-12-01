@@ -202,8 +202,8 @@ class MQTTBridge
       if @abc.water_to_water?
         water_temperatures = {}
         if @abc.awl_axb?
-          water_temperatures.merge!("buffer-tank-water-temperature" => "Buffer Tank Water Temperature",
-                                    "entering-load-water-temperature" => "Entering Load Water Temperature")
+          water_temperatures["buffer-tank-water-temperature"] = "Buffer Tank Water Temperature"
+          water_temperatures["entering-load-water-temperature"] = "Entering Load Water Temperature"
         end
         if @abc.performance_monitoring?
           water_temperatures.merge!("entering-source-water-temperature" => "Entering Source Water Temperature",

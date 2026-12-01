@@ -49,6 +49,9 @@ module Aurora
       holding_registers[21_202 + ((zone_number - 1) * 9)] = raw_value
     end
 
+    # outdoor reset is Hydrostat-only, and must not write the main thermostat's register
+    def preset_mode=(_value); end
+
     def target_fan_mode=(value)
       return unless (raw_value = Aurora::FAN_MODE.invert[value])
 

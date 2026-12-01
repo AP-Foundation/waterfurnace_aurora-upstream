@@ -77,7 +77,7 @@ module Aurora
     end
 
     def preset_mode=(value)
-      return unless %i[outdoor_reset none].include?(value)
+      return unless @abc.water_to_water? && %i[outdoor_reset none].include?(value)
       return if value == :none && !outdoor_reset # nothing to clear
 
       # like on the Hydrostat, choosing outdoor reset implies heating; clearing it leaves plain heat

@@ -267,7 +267,7 @@ module Aurora
       else
         @entering_air_temperature = registers[@entering_air_register]
       end
-      @leaving_air_temperature    = registers[900] if awl_axb?
+      @leaving_air_temperature = registers[900] if awl_axb?
       if performance_monitoring?
         @leaving_water_temperature  = registers[1110]
         @entering_water_temperature = registers[1111]
